@@ -139,8 +139,8 @@ Compress-Archive -Path src\main\java\fr\poa\tp1 -DestinationPath $HOME\TP1_NOM_P
 | S1     | Installation, rappel POO                                                                              | Sujet du projet, groupes                         |
 | S2     | Modéliser : records, sealed, pattern matching, immutabilité, equals/hashCode, composition, exceptions | Publication du TP1                               |
 | S3     | Génériques et collections                                                                             | Projet : modèle et répartition validés           |
-| S4     | Lambdas et streams                                                                                    | Publication du TP2                               |
-| S5     | Conception : SOLID, patterns, injection par constructeur, doublures de test                           | Projet : jalon 1                                 |
-| S6     | Architecture en couches, JDBC (H2), fichiers                                                          | Publication du TP3, avenant du projet            |
-| S7     | Concurrence                                                                                           | Atelier projet final                             |
+| S4     | Exercices du cours 3, sur la plateforme                                                               | Publication du TP2                               |
+| S5     | Lambdas, streams, conception, doublures de test, fichiers                                             | Publication du TP3, projet : jalon 1, avenant    |
+| S6     | TD1 sur la plateforme : lambdas et streams                                                            | Projet                                           |
+| S7     | TD2 sur la plateforme : conception et fichiers                                                        | Atelier projet final                             |
 | S8     | Soutenances                                                                                           | Projet rendu la veille, TP reçus avant la séance |

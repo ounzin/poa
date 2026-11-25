@@ -6,6 +6,8 @@ Les noms, en revanche, sont imposés. Je corrigerai chaque partie avec mes propr
 
 Si une règle vous paraît ambiguë, posez-moi la question par mail.
 
+Depuis la séance 5, l'[avenant n° 1](AVENANT.md) modifie certaines règles. Lisez-le aussi. Quand les deux documents diffèrent, c'est l'avenant qui l'emporte.
+
 ## Organisation
 
 Le code se trouve dans le package `fr.poa.assurauto`, avec un sous-package pour le socle et un pour chaque partie.
@@ -313,9 +315,46 @@ Une ligne invalide est rejetée, et l'import passe à la suivante. Une ligne est
 
 ## Tester sa partie
 
-Chacun écrit les tests de sa partie, dans le même package, sous `src/test/java`. Les exemples de ce document sont un bon point de départ, mais pensez aussi aux cas limites.
+Les tests sont fournis, dans le dossier `projet/tests/` du dépôt `poa`. Ils sont rangés par package, comme votre code, et ils vérifient les règles de ce document et celles de l'avenant.
 
-Pour tester une partie sans dépendre des autres, on remplace celles-ci par des doublures. Une doublure est une petite classe qui implémente une interface et renvoie une réponse fixée à l'avance. Pour tester la partie 3 sans le vrai calcul de prime, on peut écrire cette classe dans `src/test/java/fr/poa/assurauto/echeance/` :
+| Dossier | Classes | Pour qui |
+| ------- | ------- | -------- |
+| `tests/` | `ConformiteTest`, `AssemblageTest` | Tout le groupe |
+| `tests/socle/` | `RecetteSocleTest` | Tout le groupe |
+| `tests/tarification/` | `RecetteTarificationTest`, `AvenantTarificationTest` | Partie 1 |
+| `tests/sinistres/` | `RecetteSinistresTest`, `AvenantSinistresTest` | Partie 2 |
+| `tests/echeance/` | `RecetteEcheanceTest`, `AvenantEcheanceTest` | Partie 3 |
+| `tests/portefeuille/` | `RecetteImportTest`, `RecetteStatistiquesTest`, `RecetteAvisTest`, `AvenantPortefeuilleTest` | Partie 4 |
+
+Les classes `Recette…Test` vérifient les règles du cahier des charges, et les classes `Avenant…Test` celles de l'avenant. Dans un groupe de trois, `RecetteImportTest`, `RecetteStatistiquesTest` et `RecetteAvisTest` correspondent aux trois méthodes de la partie 4.
+
+`ConformiteTest` vérifie que les noms, les types et l'ordre des paramètres imposés sont respectés. Il compile même quand une classe manque encore, et il liste tous les écarts. Lancez-le souvent. `AssemblageTest` assemble les quatre parties, et ne réussira qu'une fois tout le projet écrit.
+
+Maven compile tous les tests ensemble. Un test qui ne compile pas empêche donc tout le groupe de lancer les autres. Avant de copier les tests de votre partie, créez ses classes et ses méthodes, avec un corps vide, comme dans les TP. Les tests compilent alors, puis échouent.
+
+Les tests se copient depuis le dossier de votre dépôt de groupe, le dossier `poa` étant à côté. Commencez par récupérer les nouveautés dans `poa` avec `git pull --no-edit prof main`. Remplacez ensuite `tarification` par le package de votre partie.
+
+macOS / Linux :
+
+```bash
+mkdir -p src/test/java/fr/poa/assurauto/tarification
+cp ../poa/projet/tests/ConformiteTest.java src/test/java/fr/poa/assurauto/
+cp ../poa/projet/tests/tarification/*.java src/test/java/fr/poa/assurauto/tarification/
+```
+
+Windows (PowerShell) :
+
+```powershell
+New-Item -ItemType Directory -Force src\test\java\fr\poa\assurauto\tarification
+Copy-Item ..\poa\projet\tests\ConformiteTest.java src\test\java\fr\poa\assurauto\
+Copy-Item ..\poa\projet\tests\tarification\*.java src\test\java\fr\poa\assurauto\tarification\
+```
+
+Les tests du socle et `AssemblageTest` se copient de la même façon, une seule fois pour tout le groupe.
+
+Ne modifiez pas ces tests. À la correction, je les remplace par ma propre copie, et j'y ajoute d'autres tests, que je garde pour moi. Ils vérifient les mêmes règles, sur d'autres cas, et en particulier les cas limites. Réussir les tests fournis ne garantit donc pas tous les points. Vous pouvez écrire vos propres tests en plus, dans d'autres classes. Ils ne sont pas notés, mais ils doivent compiler.
+
+Les tests des parties 3 et 4 ne dépendent pas des autres parties. Ils les remplacent par des doublures. Une doublure est une petite classe qui implémente une interface et renvoie une réponse fixée à l'avance. Pour tester la partie 3 sans le vrai calcul de prime, on peut ainsi écrire cette classe dans `src/test/java/fr/poa/assurauto/echeance/` :
 
 ```java
 package fr.poa.assurauto.echeance;
@@ -338,6 +377,6 @@ class TarificateurFixe implements Tarificateur {
 }
 ```
 
-`new ServiceEcheanceStandard(sinistres, new TarificateurFixe(new Montant(94770)))` crée alors un service dont la prime vaut toujours 947,70 €.
+`new ServiceEcheanceStandard(sinistres, new TarificateurFixe(new Montant(94770)))` crée alors un service dont la prime vaut toujours 947,70 €. Comme `Tarificateur` n'a qu'une méthode, une lambda fait aussi l'affaire, `contrat -> new Montant(94770)`. Les tests fournis utilisent les deux formes.
 
-Les 6 points « tests » de votre note individuelle se partagent à parts égales entre mes tests et les vôtres. Dans un groupe de trois, votre méthode de la partie 4 compte pour un quart de votre note individuelle.
+Les 6 points « tests » de votre note individuelle viennent de mes tests de votre partie, ceux qui sont fournis et ceux que je garde. Les tests de l'avenant comptent pour l'avenant, noté pour le groupe. Dans un groupe de trois, votre méthode de la partie 4 compte pour un quart de votre note individuelle.

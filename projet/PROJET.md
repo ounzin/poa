@@ -68,7 +68,7 @@ flowchart LR
     P -- échéances --> B
 ```
 
-C'est pourquoi chaque partie expose une **interface imposée**, donnée dans le cahier des charges. Chacun code et teste sa partie sans attendre les autres, en remplaçant au besoin leurs parties par des doublures (séance 5).
+C'est pourquoi chaque partie expose une **interface imposée**, donnée dans le cahier des charges. Chacun code et teste sa partie sans attendre les autres. Les tests fournis remplacent au besoin les autres parties par des doublures (séance 5).
 
 ## Organisation
 
@@ -141,13 +141,12 @@ git config pull.rebase false
 | --------------------- | ---------------------------------------------------- |
 | Séance 1              | Sujet, formation des groupes                         |
 | Séance 3              | Modèle de classes et répartition des parties validés |
-| Séance 5              | Jalon 1 : le socle et les tests de chaque partie     |
-| Séance 6              | Avenant : des règles changent                        |
+| Séance 5              | Jalon 1 : le socle. Tests fournis et avenant n° 1    |
 | Séance 7              | Atelier final                                        |
 | Veille de la séance 8 | Rendu                                                |
 | Séance 8              | Soutenances                                          |
 
-L'avenant n'est pas annoncé à l'avance : concevez votre code pour qu'il puisse changer.
+L'avenant n° 1 change certaines règles. Concevez votre code pour que chaque règle se change en un seul endroit.
 
 ## Évaluation
 
@@ -212,4 +211,6 @@ tar -a -c -f assurauto-NOM1-NOM2-NOM3.zip assurauto-NOM1-NOM2-NOM3
 
 ## Documents
 
-- `cahier-des-charges.md` : règles détaillées et interfaces imposées.
+- `cahier-des-charges.md` : règles détaillées, interfaces imposées et tests.
+- `AVENANT.md` : les règles qui changent à la séance 5, qui l'emportent sur le cahier des charges.
+- `tests/` : les tests fournis, partie par partie.
